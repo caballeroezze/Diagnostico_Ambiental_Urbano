@@ -1,0 +1,91 @@
+scoring:
+  low_max: 19
+  medium_max: 44
+alerts:
+  residuos_olor:
+    - "Retiro en <24h"
+    - "Sellar contenedores"
+    - "Aviso a higiene urbana"
+  ruido_transito:
+    - "Restringir cargas"
+    - "Desvíos"
+    - "Control de bocinas"
+  agua:
+    - "No consumir"
+    - "Hervir/clorar"
+    - "Muestreo urgente"
+  isla_calor:
+    - "Sombras"
+    - "Ajuste de horarios"
+    - "Cuidar vulnerables"
+  particulas:
+    - "Riego"
+    - "EPIs"
+    - "Limitar obra"
+  inundabilidad:
+    - "Despejar desagües"
+    - "Sacos de arena"
+    - "Rutas de evacuación"
+  multifactor:
+    - "Mesa de crisis"
+    - "Comunicación preventiva"
+rules:
+  - id: R1
+    points: 25
+    causes: [residuos_olor]
+    when:
+      - "olor_molesto >= 70"
+      - "residuos_expuestos >= 60"
+  - id: R2
+    points: 20
+    causes: [ruido_transito]
+    when:
+      - "ruido >= 75"
+      - "transito_intenso >= 70"
+  - id: R3
+    points: 30
+    causes: [agua]
+    when:
+      - "calidad_agua >= 70"
+  - id: R4
+    points: 15
+    causes: [isla_calor]
+    when:
+      - "humedad_ambiente >= 80"
+      - "vegetacion_escasa >= 60"
+  - id: R5
+    points: 20
+    causes: [particulas]
+    when:
+      - "polvo_particulado >= 65"
+  - id: R6
+    points: 25
+    causes: [residuos_olor]
+    when:
+      - "residuos_expuestos >= 80"
+  - id: R7
+    points: 10
+    causes: [ruido_transito]
+    when:
+      - "60 <= ruido <= 74"
+      - "50 <= transito_intenso <= 69"
+  - id: R8
+    points: 10
+    causes: [ruido_transito]
+    when:
+      - "vegetacion_escasa >= 70"
+      - "ruido >= 70"
+  - id: R9
+    points: 25
+    causes: [inundabilidad]
+    when:
+      - "inundabilidad >= 70"
+      - "humedad_ambiente >= 70"
+  - id: R10
+    points: 20
+    causes: [multifactor]
+    when_any_topk:
+      k: 3
+      fields: ["olor_molesto", "ruido", "residuos_expuestos", "humedad_ambiente", "calidad_agua", "vegetacion_escasa", "transito_intenso", "polvo_particulado", "inundabilidad"]
+      threshold: 70
+

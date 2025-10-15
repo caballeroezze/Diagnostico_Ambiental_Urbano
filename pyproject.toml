@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "{{ cookiecutter.project_slug }}"
+version = "0.1.0"
+description = "{{ cookiecutter.description }}"
+authors = [
+  { name = "{{ cookiecutter.author_name }}", email = "{{ cookiecutter.author_email }}" }
+]
+readme = "README.md"
+requires-python = ">={{ cookiecutter.python_version }}"
+dependencies = [
+  "fastapi",
+  "uvicorn[standard]",
+  "pydantic>=2",
+  "PyYAML",
+  "python-dotenv",
+  "httpx",
+  "pytest",
+  "pytest-asyncio"
+]
+
+# Scripts de desarrollo (reconocidos por gestores como Hatch o PDM)
+[tool.hatch.envs.default.scripts]
+dev = "uvicorn app.main:app --reload"
+
+[tool.pdm.scripts]
+dev = "uvicorn app.main:app --reload"
+
+[tool.pytest.ini_options]
+addopts = "-q"
+asyncio_mode = "auto"
+
+
